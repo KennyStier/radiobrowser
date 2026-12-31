@@ -93,11 +93,46 @@ function copyRow(label, value) {
   return el('div', { class: 'row' }, el('label', {}, label), el('code', { title: value }, value), btn);
 }
 
-function togglePlay(btn, url) {
-  if (playingBtn === btn) { audio.pause(); audio = null; btn.textContent = '▶ Listen'; playingBtn = null; return; }
-  if (audio) { audio.pause(); playingBtn.textContent = '▶ Listen'; }
-  audio = new Audio(url); audio.play().catch(() => { btn.textContent = 'Can’t play here'; });
-  btn.textContent = '■ Stop'; playingBtn = btn;
+let hls = null, hlsLoading = null;
+
+// Loaded on first use: only HLS (.m3u8) stations need it.
+function loadHls() {
+  return hlsLoading ??= new Promise((resolve, reject) => {
+    const s = el('script', { src: 'vendor/hls.light.min.js' });
+    s.onload = () => resolve(window.Hls);
+    s.onerror = () => { hlsLoading = null; s.remove(); reject(new Error('hls.js failed to load')); };
+    document.head.append(s);
+  });
+}
+
+function stopPlaying(label = '▶ Listen') {
+  if (hls) { hls.destroy(); hls = null; }
+  if (audio) { audio.pause(); audio = null; }
+  if (playingBtn) { playingBtn.textContent = label; playingBtn = null; }
+}
+
+async function togglePlay(btn, url) {
+  const wasPlaying = playingBtn === btn;
+  stopPlaying();
+  if (wasPlaying) return;
+  const a = audio = new Audio();
+  playingBtn = btn;
+  btn.textContent = '■ Stop';
+  // Ignore failures from a station that has since been stopped or switched.
+  const fail = () => { if (audio === a) stopPlaying('Can’t play here'); };
+  try {
+    if (new URL(url).pathname.endsWith('.m3u8')) {
+      const Hls = await loadHls();
+      if (audio !== a) return;
+      if (Hls.isSupported()) {
+        hls = new Hls();
+        hls.on(Hls.Events.ERROR, (_, d) => { if (d.fatal) fail(); });
+        hls.loadSource(url);
+        hls.attachMedia(a);
+      } else a.src = url; // browsers with built-in HLS only
+    } else a.src = url;
+    await a.play();
+  } catch { fail(); }
 }
 
 fetch('stations.json').then(r => r.json()).then(data => {

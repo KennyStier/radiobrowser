@@ -26,6 +26,7 @@ Working stream URLs and square 512×512 logos for a few radio stations, hosted o
 ## Notes
 
 - StreamTheWorld stations: use the `playerservices.streamtheworld.com/api/livestream-redirect/<MOUNT>.aac` form. Numbered relay hosts (`12345.live.streamtheworld.com`) change and start returning 403.
+- The page plays HLS (`.m3u8`) streams with [hls.js](https://github.com/video-dev/hls.js) 1.7.5 (light build, Apache-2.0), kept in `vendor/`.
 - Logos belong to their stations and are used here only to identify them.
 
 ## Submitting to RadioBrowser

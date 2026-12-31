@@ -188,8 +188,8 @@
       "id": "wwwy",
       "name": "106.1 The River (WWWY)",
       "tagline": "Columbus, Indiana",
-      "stream": "https://live.amperwave.net/direct/findlay-wwwyfmmp3-ibc3",
-      "codec": "MP3",
+      "stream": "https://live.amperwave.net/manifest/findlay-wwwyfmaac-hls3.m3u8?source=v7player",
+      "codec": "AAC",
       "bitrate": 64,
       "homepage": "https://www.1061theriver.com",
       "radiobrowser": "ef9e05e1-5717-4a44-81bc-373f2c9a9d4e",
@@ -207,7 +207,7 @@
         "classic hits",
         "classic rock"
       ],
-      "notes": "Amperwave direct stream (from player.amperwave.net/911 config). AAC: https://live.amperwave.net/direct/findlay-wwwyfmaac-ibc3. Don't save the prod-*.amperwave.net session URLs from the .m3u playlist."
+      "notes": "Amperwave HLS stream (HE-AAC v2), the mount used by player.amperwave.net/911. Keep ?source=v7player: without it the server loops a 16-second clip instead of the station. The old direct/findlay-wwwyfmmp3-ibc3 URL still returns 200 but only plays a message sending listeners to the new stream. Don't save the prod-*.amperwave.net session URLs from the manifest."
     },
     {
       "id": "wrbi",

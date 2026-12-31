@@ -14,6 +14,6 @@ https://wfyi-live.streamguys1.com/wbaa-jazz-aac
 #EXTINF:-1 tvg-logo="https://kennystier.github.io/radiobrowser/logos/wibc.png" group-title="Radio",WIBC 93.1 FM
 https://playerservices.streamtheworld.com/api/livestream-redirect/WIBCFM.mp3
 #EXTINF:-1 tvg-logo="https://kennystier.github.io/radiobrowser/logos/wwwy.png" group-title="Radio",106.1 The River (WWWY)
-https://live.amperwave.net/direct/findlay-wwwyfmmp3-ibc3
+https://live.amperwave.net/manifest/findlay-wwwyfmaac-hls3.m3u8?source=v7player
 #EXTINF:-1 tvg-logo="https://kennystier.github.io/radiobrowser/logos/wrbi.png" group-title="Radio",WRBI 103.9 FM
 https://ice41.securenetsystems.net/WRBI

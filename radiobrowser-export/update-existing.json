@@ -93,7 +93,7 @@
   {
     "stationuuid": "ef9e05e1-5717-4a44-81bc-373f2c9a9d4e",
     "name": "106.1 The River WWWY - Columbus, IN",
-    "url": "https://live.amperwave.net/direct/findlay-wwwyfmmp3-ibc3",
+    "url": "https://live.amperwave.net/manifest/findlay-wwwyfmaac-hls3.m3u8?source=v7player",
     "homepage": "https://www.1061theriver.com",
     "favicon": "https://kennystier.github.io/radiobrowser/logos/wwwy.png",
     "tags": "classic hits,classic rock",
